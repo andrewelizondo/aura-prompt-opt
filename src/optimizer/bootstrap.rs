@@ -170,7 +170,7 @@ mod tests {
     async fn test_bootstrap_no_passing_examples() {
         let config = make_config("You are an assistant.");
         let dataset = EvalDataset::new("test")
-            .add(EvalScenario::new("s1", "hello").with_expected("exact_match_impossible_xyz"));
+            .with_scenario(EvalScenario::new("s1", "hello").with_expected("exact_match_impossible_xyz"));
 
         let metric: Box<dyn crate::eval::Metric> = Box::new(ExactMatch::new());
         let runner = EvalRunner::new(vec![metric]);
@@ -186,7 +186,7 @@ mod tests {
         let config = make_config("You are an assistant.");
         let stub_output = "[STUB] Agent 'Test' received: hello";
         let dataset = EvalDataset::new("test")
-            .add(EvalScenario::new("s1", "hello").with_expected(stub_output));
+            .with_scenario(EvalScenario::new("s1", "hello").with_expected(stub_output));
 
         let metric: Box<dyn crate::eval::Metric> = Box::new(ExactMatch::new());
         let runner = EvalRunner::new(vec![metric]).with_pass_threshold(1.0);

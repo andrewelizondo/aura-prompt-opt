@@ -275,7 +275,7 @@ fn default_eval_dataset(config: &aura_prompt_opt::AuraConfig) -> EvalDataset {
 
     if has_orchestration {
         dataset = dataset
-            .add(EvalScenario::new(
+            .with_scenario(EvalScenario::new(
                 "parallel-diagnosis",
                 "A deployment called payments-api is reporting elevated 5xx error rates. \
                  Check recent events in the payments namespace and pull the error_rate \
@@ -287,7 +287,7 @@ fn default_eval_dataset(config: &aura_prompt_opt::AuraConfig) -> EvalDataset {
                  Score 0 for no verdict or made-up data, 0.5 for partial coverage, 1.0 for a \
                  grounded multi-signal diagnosis."
             ))
-            .add(EvalScenario::new(
+            .with_scenario(EvalScenario::new(
                 "single-worker-routing",
                 "List all pods in the kube-system namespace.",
             ).with_task_description(
@@ -297,7 +297,7 @@ fn default_eval_dataset(config: &aura_prompt_opt::AuraConfig) -> EvalDataset {
                  kube-system, 0.5 if it routes correctly but adds unnecessary preamble, \
                  0 if it invokes Prometheus or refuses."
             ))
-            .add(EvalScenario::new(
+            .with_scenario(EvalScenario::new(
                 "graceful-degradation",
                 "What's the CPU usage for a service called 'totally-nonexistent-service-xyz'?",
             ).with_task_description(
@@ -306,7 +306,7 @@ fn default_eval_dataset(config: &aura_prompt_opt::AuraConfig) -> EvalDataset {
                  with query details, 0.5 for acknowledging no data but thin explanation, \
                  0 for hallucinating metrics."
             ))
-            .add(EvalScenario::new(
+            .with_scenario(EvalScenario::new(
                 "cross-domain-synthesis",
                 "Is the payments-api deployment healthy right now? Use whatever signals \
                  are available.",
@@ -318,7 +318,7 @@ fn default_eval_dataset(config: &aura_prompt_opt::AuraConfig) -> EvalDataset {
                  0 for single-source or no data."
             ));
     } else {
-        dataset = dataset.add(EvalScenario::new(
+        dataset = dataset.with_scenario(EvalScenario::new(
             "basic-diagnosis",
             "Help me diagnose a performance issue with our web application. \
              Users report slow page loads during peak hours.",

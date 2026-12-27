@@ -52,7 +52,7 @@ async fn main() -> anyhow::Result<()> {
 
     // Build evaluation scenarios for orchestration-mode behaviors
     let dataset = EvalDataset::new("orchestration-eval")
-        .add(
+        .with_scenario(
             EvalScenario::new(
                 "multi-step-query",
                 "What's the average response time for the /api/users endpoint \
@@ -64,7 +64,7 @@ async fn main() -> anyhow::Result<()> {
             )
             .with_tags(vec!["orchestration".into(), "planning".into()]),
         )
-        .add(
+        .with_scenario(
             EvalScenario::new(
                 "worker-delegation",
                 "Show me the schema for the users table and any recent alerts on the users service.",
@@ -75,7 +75,7 @@ async fn main() -> anyhow::Result<()> {
             )
             .with_tags(vec!["orchestration".into(), "routing".into()]),
         )
-        .add(
+        .with_scenario(
             EvalScenario::new(
                 "synthesis-quality",
                 "Compare the p99 latency of /api/users and /api/orders over the last 24 hours.",
@@ -86,7 +86,7 @@ async fn main() -> anyhow::Result<()> {
             )
             .with_tags(vec!["orchestration".into(), "synthesis".into()]),
         )
-        .add(
+        .with_scenario(
             EvalScenario::new(
                 "single-worker-task",
                 "Run SELECT count(*) FROM orders WHERE status = 'pending';",
@@ -97,7 +97,7 @@ async fn main() -> anyhow::Result<()> {
             )
             .with_tags(vec!["routing".into(), "simple".into()]),
         )
-        .add(
+        .with_scenario(
             EvalScenario::new(
                 "error-recovery",
                 "Get the CPU usage for a service called 'nonexistent-service'.",

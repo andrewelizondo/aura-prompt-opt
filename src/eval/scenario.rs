@@ -48,7 +48,7 @@ impl EvalDataset {
         Self { name: name.into(), scenarios: Vec::new() }
     }
 
-    pub fn add(mut self, scenario: EvalScenario) -> Self {
+    pub fn with_scenario(mut self, scenario: EvalScenario) -> Self {
         self.scenarios.push(scenario);
         self
     }
@@ -82,8 +82,8 @@ mod tests {
     #[test]
     fn test_dataset_builder() {
         let dataset = EvalDataset::new("my-dataset")
-            .add(EvalScenario::new("s1", "hello"))
-            .add(EvalScenario::new("s2", "world"));
+            .with_scenario(EvalScenario::new("s1", "hello"))
+            .with_scenario(EvalScenario::new("s2", "world"));
 
         assert_eq!(dataset.len(), 2);
         assert!(!dataset.is_empty());

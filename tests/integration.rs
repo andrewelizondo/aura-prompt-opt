@@ -67,7 +67,7 @@ fn test_compile_verbose_has_header_and_is_valid() {
 #[tokio::test]
 async fn test_bootstrap_no_examples_returns_baseline() {
     let config = parse_toml(SRE_TOML).unwrap();
-    let dataset = EvalDataset::new("test").add(
+    let dataset = EvalDataset::new("test").with_scenario(
         EvalScenario::new("s1", "what happened?").with_expected("impossible_exact_match_xyz"),
     );
 
@@ -287,7 +287,7 @@ async fn test_bootstrap_with_orchestration_field() {
     let config = parse_toml(ORCHESTRATION_TOML).unwrap();
     let stub_output = "[STUB] Agent 'Platform Agent' received: hello";
     let dataset = EvalDataset::new("test")
-        .add(EvalScenario::new("s1", "hello").with_expected(stub_output));
+        .with_scenario(EvalScenario::new("s1", "hello").with_expected(stub_output));
 
     let metric: Box<dyn aura_prompt_opt::Metric> = Box::new(ExactMatch::new());
     let runner = EvalRunner::new(vec![metric]).with_pass_threshold(1.0);
